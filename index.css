@@ -1,0 +1,429 @@
+@import url("https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;700&display=swap");
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Inconsolata", monospace;
+  font-size: 14px;
+  color: white;
+  user-select: none;
+  -webkit-user-select: none;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  overflow: hidden;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  color: white;
+  background: transparent;
+  font-family: "Inconsolata", monospace;
+  padding: 10px;
+  font-size: 1em;
+}
+
+button:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+#info-left,
+#info-right {
+  position: absolute;
+  top: 20px;
+}
+
+#info-left {
+  left: 25px;
+}
+
+#info-right {
+  right: 25px;
+  text-align: right;
+}
+
+#bomb-grab-area {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: transparent;
+  cursor: grab;
+}
+
+#instructions,
+#congratulations {
+  position: absolute;
+  transition: visibility 0s, opacity 0.5s linear;
+}
+
+@media (min-height: 535px) {
+  #instructions {
+    min-height: 200px;
+  }
+}
+
+#congratulations {
+  background-color: rgba(255, 255, 255, 0.9);
+  color: black;
+  padding: 50px 80px;
+  opacity: 0;
+  visibility: hidden;
+  max-width: 300px;
+  backdrop-filter: blur(5px);
+}
+
+#congratulations p a {
+  color: inherit;
+}
+
+#congratulations button {
+  border: 1px solid rgba(0, 0, 0, 0.9);
+  color: inherit;
+}
+
+#settings {
+  position: absolute;
+  top: calc(20px + 16.385px - 10px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  right: 11em;
+}
+
+#settings,
+#info-left,
+#info-right {
+  opacity: 0;
+  transition: opacity 3s;
+}
+
+@media (max-width: 450px) {
+  #settings,
+  #info-left,
+  #info-right {
+    opacity: 0;
+  }
+  #instructions {
+    visibility: hidden;
+  }
+}
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropbtn:after {
+  content: "▼";
+  margin-left: 7px;
+  font-size: 0.8em;
+  vertical-align: text-top;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: #f9f9f9;
+  min-width: 120px;
+  box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+}
+
+.dropdown-content a {
+  color: black;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+  white-space: nowrap;
+  font-size: 0.9em;
+}
+
+.dropdown-content a:hover {
+  background-color: #f1f1f1;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+#windmill {
+  position: absolute;
+  right: 0;
+  fill: rgba(255, 255, 255, 0.5);
+  transform-origin: bottom;
+}
+
+#windmill-head {
+  animation-name: rotate;
+  animation-duration: 4s;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+#wind-info {
+  position: absolute;
+  width: 100px;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+#youtube {
+  z-index: 2;
+  display: block;
+  width: 30px;
+  height: 21px;
+  background: red;
+  position: relative;
+  border-radius: 50% / 11%;
+  transition: transform 0.5s;
+  color: black;
+}
+
+#youtube:hover,
+#youtube:focus {
+  transform: scale(1.2);
+}
+
+#youtube::before {
+  content: "";
+  display: block;
+  position: absolute;
+  top: 7.5%;
+  left: -6%;
+  width: 112%;
+  height: 85%;
+  background: red;
+  border-radius: 9% / 50%;
+}
+
+#youtube::after {
+  content: "";
+  display: block;
+  position: absolute;
+  top: 6px;
+  left: 11px;
+  width: 15px;
+  height: 10px;
+  border: 5px solid transparent;
+  box-sizing: border-box;
+  border-left: 10px solid white;
+}
+
+#youtube span {
+  font-size: 0;
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+#youtube-card {
+  display: none;
+}
+
+#youtube:hover + #youtube-card {
+  color: black;
+  display: block;
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  padding: 25px 60px 25px 25px;
+  width: 200px;
+  background-color: white;
+}
+
+#fullscreen {
+  all: unset;
+  cursor: pointer;
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+}
+
+/* ============================================
+   أنماط الواجهة التعليمية
+   ============================================ */
+
+.edu-modal {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background-color: rgba(0, 0, 0, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.edu-modal-content {
+  background-color: #f9f9f9;
+  color: #333;
+  padding: 30px 40px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  max-width: 500px;
+  width: 90%;
+  font-family: Arial, sans-serif;
+}
+
+.edu-modal-content h2 {
+  margin-top: 0;
+  color: #2196F3;
+  font-size: 1.8em;
+}
+
+.edu-modal-content p {
+  color: #666;
+  margin: 10px 0;
+  font-size: 1.1em;
+}
+
+.edu-modal-content input {
+  width: 80%;
+  padding: 12px;
+  margin: 15px 0;
+  border: 2px solid #ccc;
+  border-radius: 5px;
+  font-size: 16px;
+  text-align: center;
+  box-sizing: border-box;
+  direction: rtl;
+}
+
+.edu-modal-content input:focus {
+  outline: none;
+  border-color: #2196F3;
+  box-shadow: 0 0 5px rgba(33, 150, 243, 0.3);
+}
+
+.edu-modal-content button {
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 5px;
+  font-size: 16px;
+  margin: 5px;
+  transition: background 0.3s;
+  cursor: pointer;
+}
+
+.edu-modal-content button:hover { 
+  background-color: #45a049; 
+}
+
+#trueFalseContainer,
+#sentenceTypeContainer,
+#multipleChoiceContainer {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.ans-btn {
+  width: 45%;
+  padding: 15px 20px;
+  font-size: 1.1em;
+  font-weight: bold;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.ans-btn:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.ans-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+#btn-true {
+  background-color: #4CAF50;
+}
+
+#btn-false {
+  background-color: #f44336;
+}
+
+#btn-nominal {
+  background-color: #2196F3;
+}
+
+#btn-verbal {
+  background-color: #FF9800;
+}
+
+#feedback-message {
+  font-weight: bold;
+  font-size: 1.1em;
+  padding: 15px;
+  border-radius: 5px;
+  margin: 15px 0;
+}
+
+#feedback-message small {
+  display: block;
+  margin-top: 10px;
+  font-size: 0.9em;
+  font-weight: normal;
+  color: #555;
+}
+
+#choices-buttons {
+  width: 100%;
+}
+
+#score-board {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.2);
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-size: 1.2em;
+  font-weight: bold;
+  backdrop-filter: blur(5px);
+  z-index: 10;
+  direction: rtl;
+}
+
+#score-board span {
+  color: #FFD700;
+  font-weight: bold;
+}
+
+@media (max-width: 600px) {
+  .edu-modal-content {
+    padding: 20px 25px;
+  }
+
+  .ans-btn {
+    width: 100%;
+  }
+
+  #trueFalseContainer,
+  #sentenceTypeContainer,
+  #multipleChoiceContainer {
+    flex-direction: column;
+  }
+}
